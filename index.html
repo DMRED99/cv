@@ -5,265 +5,506 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deepdyotak Mondal | CV & Portfolio</title>
   <meta name="description" content="Interactive CV and portfolio of Deepdyotak Mondal — BBA Business Analytics & AI Student (IBM Collaboration) at ASMi Business School, Techno India University." />
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7',
+              }
             }
           }
         }
-      }
-    };
+      };
+    }
   </script>
   <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-btn: #0ea5e9;
+      --accent-btn-text: #020617;
+    }
+
+    html:not(.dark) {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #0284c7;
+      --accent-btn: #0284c7;
+      --accent-btn-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .dm-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .dm-header-inner {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .dm-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dm-avatar {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #020617;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dm-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .dm-nav a:hover {
+      color: var(--accent);
+    }
+
+    .dm-actions-top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dm-btn-sm,
+    .dm-btn-primary-sm,
+    .dm-btn,
+    .dm-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .dm-btn-sm,
+    .dm-btn-primary-sm {
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.75rem;
+    }
+
+    .dm-btn,
+    .dm-btn-primary {
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .dm-btn-primary-sm,
+    .dm-btn-primary {
+      background-color: var(--accent-btn);
+      color: var(--accent-btn-text);
+      border-color: transparent;
+    }
+
+    .dm-container {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .dm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background-color: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .dm-h1 {
+      margin: 1rem 0 0.4rem;
+      font-size: 2.25rem;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .dm-role {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .dm-bio {
+      margin: 0.9rem 0 0;
+      max-width: 42rem;
+      color: var(--muted);
+    }
+
+    .dm-btn-row {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .dm-eyebrow {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .dm-h2 {
+      margin: 0.25rem 0 1rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .dm-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .dm-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .dm-h3 {
+      margin: 0.25rem 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .dm-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .dm-badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .dm-muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0.65rem 0 0;
+    }
+
+    .dm-list {
+      margin: 0.85rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .dm-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .dm-tags {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .dm-tag {
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .dm-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .dm-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .dm-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; color: #0f172a !important; }
-      .print-card {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
-        box-shadow: none !important;
-      }
-      .print-muted { color: #334155 !important; }
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 36px 36px;
+      .dm-card { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 dark:bg-slate-950 dark:text-slate-100">
+<body class="dark">
 
-  <!-- Top Navigation -->
-  <header class="no-print sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="#top" class="flex items-center gap-2.5 font-semibold tracking-tight text-white">
-        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-xs font-bold text-slate-950">DM</span>
+  <header class="no-print dm-header">
+    <div class="dm-header-inner">
+      <a href="#top" class="dm-brand">
+        <span class="dm-avatar">DM</span>
         <span>DMRED99</span>
       </a>
 
-      <nav class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-        <a href="#education" class="transition hover:text-sky-400">Education</a>
-        <a href="#project" class="transition hover:text-sky-400">Project</a>
-        <a href="#seminars" class="transition hover:text-sky-400">Seminars</a>
-        <a href="#skills" class="transition hover:text-sky-400">Skills</a>
+      <nav class="dm-nav">
+        <a href="#education">Education</a>
+        <a href="#project">Project</a>
+        <a href="#seminars">Seminars</a>
+        <a href="#skills">Skills</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="themeToggle" type="button" aria-label="Toggle theme"
-          class="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white">
+      <div class="dm-actions-top">
+        <button id="themeToggle" type="button" aria-label="Toggle theme" class="dm-btn-sm">
           Theme
         </button>
-        <button type="button" onclick="window.print()"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3 py-2 text-xs font-semibold text-slate-950 transition hover:bg-sky-400">
-          <span>PDF CV</span>
+        <button type="button" onclick="window.print()" class="dm-btn-primary-sm">
+          PDF CV
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main id="top" class="grid-bg">
-    <section class="mx-auto max-w-4xl px-4 pb-12 pt-10 sm:px-6 sm:pt-14">
-      <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1 text-xs font-medium text-sky-300">
-        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+  <main id="top">
+    <section class="dm-container">
+      <div class="dm-pill">
         <span>Kolkata, West Bengal, India &bull; DMRED99</span>
       </div>
 
-      <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-        Deepdyotak Mondal
-      </h1>
+      <h1 class="dm-h1">Deepdyotak Mondal</h1>
 
-      <p class="mt-3 text-lg font-semibold text-sky-400 sm:text-xl">
+      <p class="dm-role">
         BBA Business Analytics &amp; AI Student (IBM Collaboration) | Aspiring Entrepreneur
       </p>
 
-      <p class="print-muted mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+      <p class="dm-bio">
         First-year BBA Business Analytics &amp; AI student at ASMi Business School, Techno India University (IBM Collaboration), combining data-driven business thinking with hands-on hardware-software prototyping, web development, and an entrepreneurial mindset.
       </p>
 
-      <!-- Action Buttons -->
-      <div class="no-print mt-7 flex flex-wrap items-center gap-3">
-        <button type="button" onclick="window.print()"
-          class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400">
+      <div class="no-print dm-btn-row">
+        <button type="button" onclick="window.print()" class="dm-btn-primary">
           Download PDF CV
         </button>
-
-        <a href="[https://www.linkedin.com/in/deepdyotak-mondal-aa948b425](https://www.linkedin.com/in/deepdyotak-mondal-aa948b425)" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+        <a href="https://www.linkedin.com/in/deepdyotak-mondal-aa948b425" target="_blank" rel="noopener noreferrer" class="dm-btn">
           LinkedIn
         </a>
-
-        <a href="[https://github.com/DMRED99](https://github.com/DMRED99)" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+        <a href="https://github.com/DMRED99" target="_blank" rel="noopener noreferrer" class="dm-btn">
           GitHub
         </a>
-
-        <a href="mailto:Deepdyotakmondal94@gmail.com"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+        <a href="mailto:Deepdyotakmondal94@gmail.com" class="dm-btn">
           Email
         </a>
-
-        <button id="copyEmailBtn" type="button"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+        <button id="copyEmailBtn" type="button" class="dm-btn">
           <span id="copyEmailLabel">Copy Email</span>
         </button>
       </div>
     </section>
 
-    <!-- Education -->
-    <section id="education" class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-sky-400">Academic Background</p>
-      <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Education</h2>
+    <section id="education" class="dm-container">
+      <p class="dm-eyebrow">Academic Background</p>
+      <h2 class="dm-h2">Education</h2>
 
-      <div class="mt-5 space-y-4">
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-bold text-white">BBA in Business Analytics &amp; AI (IBM Collaboration)</h3>
-              <p class="text-sm font-medium text-sky-400">ASMi Business School, Techno India University, West Bengal</p>
-            </div>
-            <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
-              1st Year &bull; Ongoing
-            </span>
+      <div class="dm-card">
+        <div class="dm-card-head">
+          <div>
+            <h3 class="dm-h3">BBA in Business Analytics &amp; AI (IBM Collaboration)</h3>
+            <p class="dm-sub">ASMi Business School, Techno India University, West Bengal</p>
           </div>
-          <p class="print-muted mt-3 text-sm leading-relaxed text-slate-300">
-            Core coursework spanning Business Leadership &amp; Essentials, Executive Communication, Business Analytics fundamentals, and applied AI concepts.
-          </p>
+          <span class="dm-badge">1st Year &bull; Ongoing</span>
         </div>
+        <p class="dm-muted">
+          Core coursework spanning Business Leadership &amp; Essentials, Executive Communication, Business Analytics fundamentals, and applied AI concepts.
+        </p>
+      </div>
 
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h3 class="text-lg font-bold text-white">Senior Secondary (Class XII) &amp; Secondary (Class X)</h3>
-              <p class="text-sm font-medium text-sky-400">S.K.S Public School</p>
-            </div>
-            <span class="rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
-              Class XII (2026) &bull; Class X (2024)
-            </span>
+      <div class="dm-card">
+        <div class="dm-card-head">
+          <div>
+            <h3 class="dm-h3">Senior Secondary (Class XII) &amp; Secondary (Class X)</h3>
+            <p class="dm-sub">S.K.S Public School</p>
           </div>
+          <span class="dm-badge">Class XII (2026) &bull; Class X (2024)</span>
         </div>
       </div>
     </section>
 
-    <!-- Featured Project: SAFEWAY -->
-    <section id="project" class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-sky-400">Proof of Work</p>
-      <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Featured Project</h2>
+    <section id="project" class="dm-container">
+      <p class="dm-eyebrow">Proof of Work</p>
+      <h2 class="dm-h2">Featured Project</h2>
 
-      <div class="print-card mt-5 rounded-2xl border border-slate-800 bg-slate-900/85 p-6 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Personal &amp; Travel Safety Ecosystem</span>
-          <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-            Hardware Prototype + Web &amp; Voice AI
-          </span>
+      <div class="dm-card">
+        <div class="dm-card-head">
+          <span class="dm-eyebrow">Personal &amp; Travel Safety Ecosystem</span>
+          <span class="dm-badge">Hardware Prototype + Web &amp; Voice AI</span>
         </div>
 
-        <h3 class="mt-2 text-2xl font-bold text-white">SAFEWAY</h3>
+        <h3 class="dm-h3">SAFEWAY</h3>
 
-        <p class="print-muted mt-3 text-sm leading-relaxed text-slate-300">
-          End-to-end personal and travel safety platform designed for navigating Kolkata, combining a TypeScript safety web app (<code class="text-sky-300">safeway-safety-app</code>), an AI voice guardian (<code class="text-sky-300">SAFEWAY-JARVIS-Smart-Guardian</code>), and a working fully offline ESP32 hardware prototype built to trigger emergency responses even without internet access.
+        <p class="dm-muted">
+          End-to-end personal and travel safety platform designed for navigating Kolkata, combining a TypeScript safety web app (<code>safeway-safety-app</code>), an AI voice guardian (<code>SAFEWAY-JARVIS-Smart-Guardian</code>), and a working fully offline ESP32 hardware prototype built to trigger emergency responses even without internet access.
         </p>
 
-        <ul class="print-muted mt-4 space-y-2 text-sm text-slate-300">
-          <li class="flex items-start gap-2">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
-            <span><strong class="text-white">Offline ESP32 Hardware Prototype:</strong> Built a standalone working prototype operating completely offline with an active SOS button, voice operations, and integrated pulse and motion sensors for distress and movement detection.</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
-            <span><strong class="text-white">Smart Voice Guardian:</strong> Continuous voice monitoring and emergency wake-phrase recognition for hands-free distress triggering.</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
-            <span><strong class="text-white">Travel Safety Web Application:</strong> TypeScript-based commuter safety interface focused on route awareness and rapid protective tools.</span>
-          </li>
+        <ul class="dm-list">
+          <li><strong>Offline ESP32 Hardware Prototype:</strong> Built a standalone working prototype operating completely offline with an active SOS button, voice operations, and integrated pulse and motion sensors for distress and movement detection.</li>
+          <li><strong>Smart Voice Guardian:</strong> Continuous voice monitoring and emergency wake-phrase recognition for hands-free distress triggering.</li>
+          <li><strong>Travel Safety Web Application:</strong> TypeScript-based commuter safety interface focused on route awareness and rapid protective tools.</li>
         </ul>
 
-        <div class="mt-5 flex flex-wrap gap-2">
-          <span class="rounded-lg border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">ESP32 Offline Prototype</span>
-          <span class="rounded-lg border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">Active SOS Button</span>
-          <span class="rounded-lg border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">Voice Operations</span>
-          <span class="rounded-lg border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">Pulse &amp; Motion Sensors</span>
-          <span class="rounded-lg border border-sky-500/20 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">TypeScript Web App</span>
+        <div class="dm-tags">
+          <span class="dm-tag">ESP32 Offline Prototype</span>
+          <span class="dm-tag">Active SOS Button</span>
+          <span class="dm-tag">Voice Operations</span>
+          <span class="dm-tag">Pulse &amp; Motion Sensors</span>
+          <span class="dm-tag">TypeScript Web App</span>
         </div>
       </div>
     </section>
 
-    <!-- Workshops & Seminars -->
-    <section id="seminars" class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-sky-400">Industry Exposure</p>
-      <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Workshops &amp; Seminars</h2>
+    <section id="seminars" class="dm-container">
+      <p class="dm-eyebrow">Industry Exposure</p>
+      <h2 class="dm-h2">Workshops &amp; Seminars</h2>
 
-      <div class="mt-5 grid gap-4 sm:grid-cols-3">
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Tech &amp; Startup Event</span>
-          <h3 class="mt-1.5 text-lg font-bold text-white">Deploy</h3>
-          <p class="print-muted mt-2 text-sm leading-relaxed text-slate-300">
+      <div class="dm-grid-3">
+        <div class="dm-card">
+          <span class="dm-eyebrow">Tech &amp; Startup Event</span>
+          <h3 class="dm-h3">Deploy</h3>
+          <p class="dm-muted">
             Participated in sessions exploring product building, deployment workflows, and practical tech entrepreneurship.
           </p>
         </div>
 
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Kolkata Ecosystem</span>
-          <h3 class="mt-1.5 text-lg font-bold text-white">Sandbox CCU</h3>
-          <p class="print-muted mt-2 text-sm leading-relaxed text-slate-300">
+        <div class="dm-card">
+          <span class="dm-eyebrow">Kolkata Ecosystem</span>
+          <h3 class="dm-h3">Sandbox CCU</h3>
+          <p class="dm-muted">
             Attended community discussions and builder sessions connecting students, developers, and early-stage founders in Kolkata.
           </p>
         </div>
 
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Academic Industry Program</span>
-          <h3 class="mt-1.5 text-lg font-bold text-white">IBM College Workshop</h3>
-          <p class="print-muted mt-2 text-sm leading-relaxed text-slate-300">
+        <div class="dm-card">
+          <span class="dm-eyebrow">Academic Industry Program</span>
+          <h3 class="dm-h3">IBM College Workshop</h3>
+          <p class="dm-muted">
             Hands-on campus workshop under the IBM Collaboration program covering applied analytics, AI tools, and industry readiness.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
-      <p class="text-xs font-bold uppercase tracking-widest text-sky-400">Capabilities</p>
-      <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Core Skills</h2>
+    <section id="skills" class="dm-container">
+      <p class="dm-eyebrow">Capabilities</p>
+      <h2 class="dm-h2">Core Skills</h2>
 
-      <div class="mt-5 grid gap-4 sm:grid-cols-2">
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-          <h3 class="text-base font-bold text-white">Technical &amp; Prototyping</h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">HTML / Tailwind CSS</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">TypeScript / JavaScript</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">ESP32 &amp; Sensor Prototyping</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">Web Security &amp; Access Testing</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">Git &amp; GitHub Pages</span>
+      <div class="dm-grid-2">
+        <div class="dm-card">
+          <h3 class="dm-h3">Technical &amp; Prototyping</h3>
+          <div class="dm-tags">
+            <span class="dm-tag">HTML / CSS</span>
+            <span class="dm-tag">TypeScript / JavaScript</span>
+            <span class="dm-tag">ESP32 &amp; Sensor Prototyping</span>
+            <span class="dm-tag">Web Security &amp; Access Testing</span>
+            <span class="dm-tag">Git &amp; GitHub Pages</span>
           </div>
         </div>
 
-        <div class="print-card rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-          <h3 class="text-base font-bold text-white">Business &amp; Leadership</h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">Business Analytics &amp; AI</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">Product Ideation</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">Executive Communication</span>
-            <span class="rounded-lg bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">Team Leadership</span>
+        <div class="dm-card">
+          <h3 class="dm-h3">Business &amp; Leadership</h3>
+          <div class="dm-tags">
+            <span class="dm-tag">Business Analytics &amp; AI</span>
+            <span class="dm-tag">Product Ideation</span>
+            <span class="dm-tag">Executive Communication</span>
+            <span class="dm-tag">Team Leadership</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-400">
+  <footer class="dm-footer">
     <p>&copy; 2026 Deepdyotak Mondal (DMRED99) &bull; Deepdyotakmondal94@gmail.com</p>
   </footer>
 
@@ -286,12 +527,10 @@
     if (themeToggle) {
       themeToggle.addEventListener('click', () => {
         document.documentElement.classList.toggle('dark');
-        document.body.classList.toggle('bg-slate-950');
-        document.body.classList.toggle('bg-slate-50');
-        document.body.classList.toggle('text-slate-100');
-        document.body.classList.toggle('text-slate-900');
+        document.body.classList.toggle('dark');
       });
     }
   </script>
 </body>
 </html>
+        
